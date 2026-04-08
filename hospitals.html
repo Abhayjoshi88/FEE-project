@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Finder | Medix</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="hospitals">
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="app-main">
+      <div class="app-main-inner">
+        <header class="topbar" data-topbar></header>
+
+        <main class="stack">
+          <section class="intro-strip">
+            <article class="soft-panel">
+              <h3>Discover by city</h3>
+              <p class="helper">Start with your location, then move into trusted hospitals and available specialists without a confusing journey.</p>
+            </article>
+            <article class="soft-panel">
+              <h3>Compare with clarity</h3>
+              <p class="helper">Ratings, wait context, doctor rosters, fees, and availability are organized so decisions feel easier.</p>
+            </article>
+            <article class="soft-panel">
+              <h3>Book in context</h3>
+              <p class="helper">Choose a doctor from the hospital you trust, then book the exact slot you want in a guided modal flow.</p>
+            </article>
+          </section>
+
+          <section class="finder-grid">
+            <article class="finder-panel">
+              <div class="field">
+                <label for="citySelect">Select city</label>
+                <select id="citySelect" class="select" aria-label="Select city"></select>
+              </div>
+              <div class="field">
+                <label for="searchInput">Search hospitals or doctors</label>
+                <input id="searchInput" class="input" type="search" placeholder="Search by hospital, doctor, or keyword" />
+              </div>
+              <div class="field">
+                <label for="specializationFilter">Filter doctors by specialization</label>
+                <select id="specializationFilter" class="select">
+                  <option value="">All specializations</option>
+                  <option value="Cardiology">Cardiology</option>
+                  <option value="Neurology">Neurology</option>
+                  <option value="Orthopedics">Orthopedics</option>
+                  <option value="Dermatology">Dermatology</option>
+                  <option value="Pediatrics">Pediatrics</option>
+                  <option value="General Physician">General Physician</option>
+                  <option value="Gynecology">Gynecology</option>
+                  <option value="ENT">ENT</option>
+                </select>
+              </div>
+              <section>
+                <div class="section-head">
+                  <div>
+                    <h2>Hospitals</h2>
+                    <p class="muted">Choose a hospital to reveal available doctors</p>
+                  </div>
+                </div>
+                <div id="hospitalList" class="list"></div>
+              </section>
+            </article>
+
+            <article class="finder-panel">
+              <div class="section-head">
+                <div>
+                  <h2>Doctor Directory</h2>
+                  <p class="muted">View details, ratings, availability, and book instantly</p>
+                </div>
+              </div>
+              <div id="doctorList" class="list"></div>
+            </article>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h2>City Health Pulse</h2>
+                <p class="muted">Live weather and air-quality context for the city you are exploring</p>
+              </div>
+            </div>
+            <div id="cityHealthPulse" aria-live="polite"></div>
+          </section>
+
+          <section class="subgrid-three">
+            <article class="panel">
+              <h2>For families</h2>
+              <p class="helper" style="margin-top:10px;">Use one place to compare pediatric, physician, and specialist options when booking for parents, children, or dependents.</p>
+            </article>
+            <article class="panel">
+              <h2>For follow-up care</h2>
+              <p class="helper" style="margin-top:10px;">Return to the same hospital or doctor profile when you need continuity after tests, procedures, or previous consultations.</p>
+            </article>
+            <article class="panel">
+              <h2>For urgent uncertainty</h2>
+              <p class="helper" style="margin-top:10px;">If you are unsure whether to book or seek urgent help, use the emergency page for faster guidance and important contacts.</p>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div id="bookingModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="bookingTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="bookingTitle">Book Appointment</h2>
+          <p id="bookingDoctor" class="muted"></p>
+        </div>
+        <button id="bookingClose" class="icon-btn" type="button" aria-label="Close booking modal">x</button>
+      </div>
+      <form id="bookingForm" class="stack">
+        <div class="field">
+          <label for="bookingDate">Select date</label>
+          <input id="bookingDate" name="date" class="input" type="date" required />
+        </div>
+        <div class="field">
+          <label for="bookingTime">Select time</label>
+          <select id="bookingTime" name="time" class="select" required></select>
+        </div>
+        <div class="field">
+          <label for="bookingNotes">Notes</label>
+          <textarea id="bookingNotes" name="notes" class="textarea" placeholder="Reason for visit"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/hospitals.js"></script>
+  <script>
+    window.SmartHealth.initializeHospitalFinderPage();
+  </script>
+</body>
+</html>

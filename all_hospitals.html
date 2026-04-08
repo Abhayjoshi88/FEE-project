@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medix Directory | All Hospitals</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/all-hospitals.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo"><span class="logo-icon">+</span>Medix</a>
+      <ul class="navbar-nav">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="all_hospitals.html" class="active">Hospitals</a></li>
+        <li><a href="appointments.html">Appointments</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="emergency.html">Emergency</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <a href="emergency.html" class="btn btn-danger btn-sm">SOS</a>
+        <div class="avatar">M</div>
+        <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-label">Hospital directory</span>
+        <h1 class="display-lg">Search across the Medix care network.</h1>
+        <p>Filter by city or care type, compare hospital details, and move into appointments or city pages with less friction.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-tight">
+      <div class="container">
+        <div class="directory-intro-grid">
+          <article class="directory-intro-card">
+            <span class="section-label">By city</span>
+            <h2 class="h2">Hospitals are grouped city by city.</h2>
+            <p class="text-secondary">Explore each Medix-supported city and compare hospitals with a clearer sense of local availability.</p>
+          </article>
+          <article class="directory-intro-card">
+            <span class="section-label">By hospital</span>
+            <h2 class="h2">Each hospital has its own care mix.</h2>
+            <p class="text-secondary">Specialties, doctor rosters, care type, and response context differ by hospital, so the site now reflects that structure directly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="card card-pad directory-controls">
+          <div class="search-row-3">
+            <input id="directorySearch" class="input" type="search" placeholder="Search by hospital, city, or specialty" />
+            <select id="directoryCity" class="select">
+              <option value="">All cities</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Chandigarh">Chandigarh</option>
+              <option value="Ambala">Ambala</option>
+              <option value="Pune">Pune</option>
+              <option value="Kolkata">Kolkata</option>
+            </select>
+            <button id="clearHospitalFilters" class="btn btn-outline" type="button">Clear</button>
+          </div>
+          <div class="chips" id="hospitalTypeFilters">
+            <button class="chip-btn active" data-filter="all">All hospitals</button>
+            <button class="chip-btn" data-filter="Private">Private</button>
+            <button class="chip-btn" data-filter="Government">Government</button>
+            <button class="chip-btn" data-filter="Emergency">Emergency</button>
+            <button class="chip-btn" data-filter="Cardiology">Cardiology</button>
+            <button class="chip-btn" data-filter="Pediatrics">Pediatrics</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="directory-head">
+          <div>
+            <h2 class="h2">Results</h2>
+            <p id="hospitalCount" class="text-secondary"></p>
+          </div>
+        </div>
+        <div id="hospitalResults" class="city-directory-stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+`r`n      <h2 class="footer-note">Medix - Empowering healthcare through smart technology..</h2>`r`n      <div>
+        <strong>Medix Directory</strong>
+        <p>Searchable hospital network with city, specialty, and care-type filtering.</p>
+      </div>
+      <div class="footer-links">
+        <a href="hospitals.html">Overview</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="about.html">About Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/all-hospitals.js"></script>
+</body>
+</html>
+
+
+
